@@ -22,7 +22,7 @@ main{height:100dvh;padding:22px 18px 18px;display:flex;flex-direction:column;gap
  .card{padding:14px}.alert h2{font-size:24px}.mag{font-size:42px}.schedule{font-size:18px;line-height:1.6}
 }
 </style></head><body><main>
-<div class="date" id="date"></div>
+<div style="display:flex;justify-content:space-between;align-items:center"><div class="date" id="date"></div><button id="gear" aria-label="設定" style="background:none;border:0;color:#a0cdeb;font-size:26px">⚙</button></div>
 <div class="top"><div class="clock" id="clock">--:--</div><div class="weather">晴れ 3℃<small>最高 11℃</small></div></div>
 <section class="card hello"><div class="face">◡</div><div><h1>おはようございます</h1><p>昨夜の大きな地震はありませんでした</p></div></section>
 <section class="page active">
@@ -31,14 +31,28 @@ main{height:100dvh;padding:22px 18px 18px;display:flex;flex-direction:column;gap
 </section>
 <section class="page"><div class="card"><div class="label">今日の予定</div><div class="schedule">07:30　Instagram 朝便<br>07:30　note 裏話<br>18:00　Instagram 夕便</div></div>
 <div class="card" style="margin-top:14px"><div class="label">気象情報</div><p class="sub">警報・注意報、雨雲、気温の変化を大きく表示します。警報が出たら自動で割り込みます。</p></div></section>
-<section class="page"><div class="card"><div class="label">通勤電車</div><p class="sub">遅延・運転見合わせ・振替輸送を表示します。路線名は端末の中だけに保存し、サーバーやメモリには残しません。</p></div></section>
+<section class="page"><div class="card"><div class="label">通勤電車</div><p class="sub"><span id="routes">右上の⚙から通勤路線を設定してください。</span><br>遅延・運転見合わせ・振替輸送を表示します。</p></div></section>
 <a class="talk" href="https://muse.ai">タップして話す<small>音声入力・承認・質問</small></a>
 <div class="dots" id="dots">● ○ ○</div>
-</main><script>
+</main>
+<dialog id="settings" style="border:1px solid #2d5a82;border-radius:22px;background:#0d233a;color:#f0f8ff;width:min(92vw,420px);padding:22px">
+<h2 style="margin-top:0">通勤路線の設定</h2>
+<p style="color:#bedcf5;line-height:1.5">路線名はこの端末の中だけに保存されます。サーバーには送られません。</p>
+<label>路線1<br><input id="route1" style="width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid #2d5a82;margin:6px 0 14px" placeholder="例：○○線"></label>
+<label>路線2<br><input id="route2" style="width:100%;font-size:18px;padding:12px;border-radius:12px;border:1px solid #2d5a82;margin:6px 0 18px" placeholder="乗り換え先など"></label>
+<button id="save" style="width:100%;font-size:18px;padding:14px;border-radius:14px;border:0;background:#145578;color:white">保存する</button>
+<button id="close" style="width:100%;font-size:16px;padding:12px;border-radius:14px;border:0;background:none;color:#a0cdeb;margin-top:8px">閉じる</button>
+</dialog><script>
 const pages=[...document.querySelectorAll('.page')];let i=0;
 function tick(){const n=new Date();clock.textContent=n.toLocaleTimeString('ja-JP',{hour:'2-digit',minute:'2-digit'});date.textContent=n.toLocaleDateString('ja-JP',{month:'long',day:'numeric',weekday:'short'});}
 tick();setInterval(tick,1000);
 setInterval(()=>{pages[i].classList.remove('active');i=(i+1)%pages.length;pages[i].classList.add('active');dots.textContent=pages.map((_,j)=>j===i?'●':'○').join(' ');},12000);
 async function wake(){try{await navigator.wakeLock?.request('screen')}catch(e){}}
 document.addEventListener('click',wake,{once:true});wake();
+const dlg=document.getElementById('settings');
+function showRoutes(){const r=[localStorage.getItem('route1'),localStorage.getItem('route2')].filter(Boolean);document.getElementById('routes').textContent=r.length?r.join(' ／ '):'右上の⚙から通勤路線を設定してください。';}
+showRoutes();
+document.getElementById('gear').onclick=()=>{route1.value=localStorage.getItem('route1')||'';route2.value=localStorage.getItem('route2')||'';dlg.showModal();};
+document.getElementById('save').onclick=()=>{localStorage.setItem('route1',route1.value.trim());localStorage.setItem('route2',route2.value.trim());showRoutes();dlg.close();};
+document.getElementById('close').onclick=()=>dlg.close();
 </script></body></html>
