@@ -14,6 +14,13 @@ main{height:100dvh;padding:22px 18px 18px;display:flex;flex-direction:column;gap
 .schedule{font-size:20px;line-height:1.75}.page{display:none}.page.active{display:block}
 .talk{margin-top:auto;display:block;text-align:center;text-decoration:none;color:white;background:#145578;border:1px solid #5abeeb;border-radius:22px;padding:18px;font-size:22px}
 .talk small{display:block;color:#bee6fa;font-size:14px;margin-top:5px}.dots{text-align:center;color:#5a7d9b;letter-spacing:8px}
+
+@media (orientation:landscape){
+ main{display:grid;grid-template-columns:1fr 1.25fr;grid-template-rows:auto auto 1fr auto;column-gap:16px;padding:16px 20px}
+ .date{grid-column:1}.top{grid-column:1}.clock{font-size:52px}.weather{font-size:17px}
+ .hello{grid-column:1}.page{grid-column:2;grid-row:1/4}.talk{grid-column:1;margin-top:0;padding:13px;font-size:19px}.dots{grid-column:2}
+ .card{padding:14px}.alert h2{font-size:24px}.mag{font-size:42px}.schedule{font-size:18px;line-height:1.6}
+}
 </style></head><body><main>
 <div class="date" id="date"></div>
 <div class="top"><div class="clock" id="clock">--:--</div><div class="weather">晴れ 3℃<small>最高 11℃</small></div></div>
